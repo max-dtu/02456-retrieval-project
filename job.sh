@@ -4,7 +4,7 @@
 # LSF CONFIGURATION  (one DPR training + evaluation run on one GPU)
 # --------------------------------------------------
 #BSUB -q gpuv100
-#BSUB -W 02:00
+#BSUB -W 12:00
 #BSUB -n 4
 #BSUB -R "span[hosts=1]"
 #BSUB -R "rusage[mem=4GB]"
@@ -48,13 +48,23 @@ nvidia-smi
 # --------------------------------------------------
 # RUN
 # --------------------------------------------------
+DATASET="${DATASET:-squad}"   # fiqa | squad
+MODEL="${MODEL:-bert}"        # bert | encoder (our own transformer)
+
+# emb/hidden/ff sizes only exist for our own encoder, not for BERT
+ARCH_ARGS=()
+if [ "$MODEL" != "bert" ]; then
+    ARCH_ARGS=(model.emb_dim="$EMB" model.hidden_dim="$HID" model.feed_forward_dim="$FF")
+fi
+echo "Dataset:      $DATASET"
+echo "Model:        $MODEL"
+
 python main.py \
     device=cuda \
-    model=bert \ ### change this one if you dont want to run bert
+    dataset="$DATASET" \
+    model="$MODEL" \
     model.pooling_type="$POOL" \
-    model.emb_dim="$EMB" \
-    model.hidden_dim="$HID" \
-    model.feed_forward_dim="$FF" \
+    "${ARCH_ARGS[@]}" \
     model.batch_size="$BS" \
     model.epochs="$EPOCHS" \
     +model.force_train=true \
