@@ -12,10 +12,7 @@ def plot_attention_maps(
     layers_idx: list[int] = [0],
     max_tokens: int = 32,
 ):
-    """
-    Run a forward pass on `text` through `encoder` and plot the multi-head self-attention
-    heatmaps from `encoder.layers[layer_idx].multihead.attn`.
-    """
+    "Plot the multi-head self-attention heatmaps"
     encoder.eval()
     device = next(encoder.parameters()).device
 

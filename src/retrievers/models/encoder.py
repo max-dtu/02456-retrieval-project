@@ -117,8 +117,7 @@ class TransformerEncoder(nn.Module):
 
     def pool(self, x, mask):
         """
-        Given a batch_size x sequence_length x emb_dim tensor, pool the input along the sequence_length dimension 
-        Returns: A pooled vector of shape batch_size x emb_dim
+        Pool each sequence of tokens
         """
         if self.cfg.model.pooling_type == 'cls':
             return x[:,0,:]

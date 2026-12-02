@@ -11,9 +11,6 @@ class BM25(TFIDF):
         self.bm25_matrix = self.GetDocumentsBM25Vectors()
 
     def GetInverseDocumentFrequencies(self) -> dict[str, float]:
-        """
-        BM25 smoothed IDF: log((N + 1) / (df + 0.5))
-        """
         dfs = self.GetDocumentFrequencies()
         N = len(self.index.GetDocuments())
         return {term: float(np.log((N + 1) / (df + 0.5))) for term, df in dfs.items()}
@@ -28,9 +25,6 @@ class BM25(TFIDF):
         return document_lengths, average_document_length / len(self.index.GetDocuments())
 
     def GetDocumentsBM25Vectors(self):
-        """
-        Computes sparse CSR matrix of shape (n_documents, n_terms) with BM25 weights.
-        """
         self.term_to_index = {term: idx for idx, term in enumerate(self.corpus_vocabulary)}
         n_documents = len(self.index.GetDocuments())
         n_terms = len(self.corpus_vocabulary)
@@ -56,14 +50,6 @@ class BM25(TFIDF):
         return bm25_matrix.tocsr()
 
     def CalculateScores(self, queries: list[str]):
-        """Calculate scores for a query
-        
-        Args:
-            query (str): The query to calculate scores for
-        
-        Returns:
-            np.array: An array of scores for each document
-        """
         query_vector = self.QueryToVector(queries)
         scores = query_vector.dot(self.bm25_matrix.T).toarray()
         return scores

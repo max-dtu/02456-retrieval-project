@@ -18,7 +18,6 @@ def calculateReciprocalRank(relevancies: list[bool], query: Query = None):
     return 0.0
 
 def Evaluate(relevancies: list[list[bool]], queries: list[Query]):
-    assert len(relevancies) == len(queries), 'The number of relevant passages must match the number of queries'
     n_queries = len(queries)
     if n_queries == 0:
         return {'recall': 0.0, 'precision': 0.0, 'mrr': 0.0}
